@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Secrets & Environment Variables (NEVER commit these!)
+.env
+.env.local
+.env.*.local
+client_secret*.json
+token.json
+
+# Generated media & temp files
+output/
+tmp/
+*.mp4
+*.mp3
+*.wav
+*.png
+*.jpg
+
+# OS & Editor files
+.DS_Store
+Thumbs.db

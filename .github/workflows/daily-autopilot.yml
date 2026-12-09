@@ -44,4 +44,6 @@ jobs:
           MAX_DAILY_BUDGET_INR: ${{ vars.MAX_DAILY_BUDGET_INR || '0' }}
           YOUTUBE_DEFAULT_PRIVACY: ${{ vars.YOUTUBE_DEFAULT_PRIVACY || 'private' }}
           AUTOPILOT_PAUSED: ${{ vars.AUTOPILOT_PAUSED || 'false' }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: npm run dev

@@ -1,0 +1,47 @@
+name: Sheru AI Daily Autopilot
+
+on:
+  schedule:
+    # Runs automatically every day at 13:00 UTC (6:30 PM IST)
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+    # Adds a manual "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  run-autopilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Type-check & Build TypeScript
+        run: npm run build
+
+      - name: Verify Zero-Budget Guard
+        env:
+          ALLOW_PAID_API: ${{ vars.ALLOW_PAID_API || 'false' }}
+          MAX_DAILY_BUDGET_INR: ${{ vars.MAX_DAILY_BUDGET_INR || '0' }}
+          YOUTUBE_DEFAULT_PRIVACY: ${{ vars.YOUTUBE_DEFAULT_PRIVACY || 'private' }}
+          AUTOPILOT_PAUSED: ${{ vars.AUTOPILOT_PAUSED || 'false' }}
+        run: npm run check:budget
+
+      - name: Run Sheru AI Autopilot
+        env:
+          ALLOW_PAID_API: ${{ vars.ALLOW_PAID_API || 'false' }}
+          MAX_DAILY_BUDGET_INR: ${{ vars.MAX_DAILY_BUDGET_INR || '0' }}
+          YOUTUBE_DEFAULT_PRIVACY: ${{ vars.YOUTUBE_DEFAULT_PRIVACY || 'private' }}
+          AUTOPILOT_PAUSED: ${{ vars.AUTOPILOT_PAUSED || 'false' }}
+        run: npm run dev

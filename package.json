@@ -10,6 +10,7 @@
     "check:budget": "tsx src/config/budgetGuard.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
     "dotenv": "^16.4.7",
     "zod": "^3.24.1"
   },
